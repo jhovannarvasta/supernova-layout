@@ -1,0 +1,328 @@
+:root {
+  /* texto: se adapta a la pantalla */
+  --text-base: clamp(1rem, 0.93rem + 0.3vw, 1.125rem);
+  --text-h1: clamp(1.5rem, 1.1rem + 1.8vw, 2.5rem);
+  --text-h2: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+
+  /* espacios: iguales en todo el proyecto */
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+
+  --bg: #ffffff;
+  --bg-subtle: #f9fafb;
+  --hover: #f3f4f6;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-muted: #6b7280;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*
+Para un elemento block:
+    - width auto: depende del padre (ocupa todo el espacio disponible).
+    - height auto: depende de los hijos (crece según el contenido).
+
+- html : no tiene un tamaño fijo: width y height valen auto (display block)
+- body : no tiene un tamaño fijo: width y height valen auto (display block)
+*/
+body {
+    /* html tiene height: auto, así que crece según lo que mida body */
+    /* min-height: 100vh; */
+    background-color: yellow;
+
+    font-family: monospace;
+    font-size: var(--text-base);
+}
+
+h1 {
+    font-size: var(--text-h1);
+}
+
+h2 {
+    font-size: var(--text-h2);
+}
+
+h3 {
+    font-size: var(--text-h3);
+}
+
+p {
+    font: inherit;
+}
+
+.layout {
+    /* min-height: 100vh - mide al menos el alto de la pantalla y crece si el contenido
+    es mayor (height lo deja fijo y el resto se desborda), por ejemplo al tener auto en main
+    y este tener mucho contenido no se desbordara y crecera el height del layout */
+
+    min-height: 100vh;
+    background-color: green;
+
+    display: grid;
+
+    grid-template:
+    "header" 40px
+    "nav" 60px
+    "aside"40px
+    "main" 1fr
+    "footer" auto;
+
+    border: 3px solid red;
+}
+
+.header {
+    grid-area: header;
+    background-color: var(--bg-subtle);
+    display: grid;
+    place-items: center;
+}
+
+.nav {
+    grid-area: nav;
+    background-color: black;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+
+    padding: 0 1rem;
+}
+
+.nav__left button,
+.nav__right button {
+    outline: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    font: inherit;
+    padding: 0.5em 1.5em;
+
+    display: flex;
+    align-items: center;
+
+    &:hover {
+        background-color: #ffffff3d;
+    }
+}
+
+.nav__list {
+    position: absolute;
+    top: 100%;
+
+    left: 0;
+    width: 100%;
+    background-color: black;
+
+    display: none;
+    flex-direction: column;
+    list-style: none;
+}
+
+.nav__list--active {
+    display: flex;
+}
+
+.nav__list li a {
+    display: block;
+
+    font: inherit;
+    padding: 0.5em 1.5em;
+    font-weight: 500;
+
+    color: white;
+
+    text-decoration: none;
+
+    &:hover {
+        background-color: #181818;
+    }
+}
+
+.nav__user {
+    position: absolute;
+    right: 0;
+    top: 100%;
+
+    width: 100%;
+
+    background-color: black;
+    list-style: none;
+
+    display: none;
+    flex-direction: column;
+}
+
+.nav__user--active {
+    display: flex;
+}
+
+.nav__user li a {
+    display: block;
+    font: inherit;
+    padding: 0.5em 1.5em;
+
+    color: white;
+
+    text-decoration: none;
+
+    &:hover {
+        background-color: #181818;
+    }
+}
+
+.main {
+    grid-area: main;
+    background-color: var(--bg-subtle);
+}
+
+.aside {
+    grid-area: aside;
+    background-color: #43034a;
+}
+
+.footer {
+    grid-area: footer;
+    background-color: #181818;
+
+    padding: 0 1rem;   /* 0 arriba y abajo, 1rem a los lados */
+}
+
+.container {
+    max-width: 1200px; /* tope en pantallas grandes */
+    margin: 0 auto;    /* centra */
+    padding: 0 1rem;   /* 0 arriba y abajo, 1rem a los lados */
+}
+
+.products {
+    margin: clamp(1rem, 4vw, 2rem) 0; /* mínimo, ideal, máximo */
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.5em;
+}
+
+.card {
+    font: inherit;
+    padding: 0.5em;
+
+    width: 100%;
+    
+    border: 1px solid black;
+
+    background-color: var(--bg);
+}
+
+.card img {
+    width: 100%;
+}
+
+.more {
+    margin: clamp(1rem, 4vw, 2rem) 0; /* mínimo, ideal, máximo */
+}
+
+.more button {
+    margin-top: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 500;
+    cursor: pointer;
+    
+    /* crece con su texto */
+    font: inherit;
+    padding: 0.5em 1.5em;
+}
+
+/* Footer */
+
+.footer__panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    justify-items: start;
+
+    font: inherit;
+    gap: 1em;
+
+    margin: clamp(1rem, 4vw, 2rem) 0; /* mínimo, ideal, máximo */
+}
+
+.footer__col h3 {
+    color: white;
+}
+
+.footer__col ul {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.footer__col ul a {
+    color: white;
+
+    font: inherit;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+@media(min-width: 768px) {
+    .layout {
+        grid-template:
+        "header header" 40px
+        "nav nav" 60px
+        "main aside" 1fr
+        "footer footer" auto / auto 200px;
+    }
+
+    #navListButton {
+        display: none;
+    }
+
+    .nav__left {
+        height: 100%;
+    }
+
+    .nav__list {
+        height: 100%;
+
+        position: static;
+        background: none;
+
+        display: flex;
+        flex-direction: row;
+    }
+
+    .nav__list li {
+        height: 100%;
+    }
+
+    .nav__list li a {
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    .nav__user {
+        width: 35%;
+    }
+}
+
+@media(min-width: 1024px) {
+    .nav__user {
+        width: 25%;
+    }
+}
